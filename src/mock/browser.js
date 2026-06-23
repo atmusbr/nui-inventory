@@ -30,7 +30,7 @@ const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
 const FALLBACK_THEME = {
   main: "#5865f2",
   mainText: "#ffffff",
-  identity: "#5865f2",
+  identity: "#777777",
   currency: "$",
   shadow: true,
   common: "#6fc66a",
@@ -218,34 +218,27 @@ export async function mockFetch(method, data = {}, resource) {
 
     case "Missions": {
       const at = (i) => ids[i % ids.length];
+      const mission = (title, desc, xp, req, rew, active = false) => ({
+        Title: title,
+        Description: desc,
+        Active: active,
+        Xp: xp,
+        Required: req,
+        Rewards: rew,
+      });
       return {
         Experience: 4200,
         Levels: MISSIONS_LEVELS,
-        List: [
-          {
-            Title: "Primeiros Passos",
-            Description: "Colete itens básicos pela cidade.",
-            Active: false,
-            Xp: 500,
-            Required: { [at(0)]: 5, [at(1)]: 3 },
-            Rewards: { [at(2)]: 100 },
-          },
-          {
-            Title: "Caçador de Tesouros",
-            Description: "Encontre um item lendário.",
-            Active: false,
-            Xp: 2500,
-            Required: { [at(14)]: 1 },
-            Rewards: { [at(13)]: 1, [at(11)]: 2 },
-          },
-          {
-            Title: "Veterano",
-            Description: "Missão já resgatada.",
-            Active: true,
-            Xp: 1000,
-            Required: { [at(3)]: 1 },
-            Rewards: { [at(5)]: 500 },
-          },
+        Daily: [
+          mission("Primeiros Passos", "Colete itens básicos pela cidade.", 500, { [at(0)]: 5, [at(1)]: 3 }, { [at(2)]: 100 }),
+          mission("Veterano", "Missão já resgatada.", 1000, { [at(3)]: 1 }, { [at(5)]: 500 }, true),
+        ],
+        Weekly: [
+          mission("Caçador de Tesouros", "Encontre um item lendário.", 2500, { [at(14)]: 1 }, { [at(13)]: 1, [at(11)]: 2 }),
+          mission("Contrabandista", "Transporte mercadorias ilegais.", 3500, { [at(4)]: 10, [at(6)]: 5 }, { [at(7)]: 2 }),
+        ],
+        Monthly: [
+          mission("O Grande Roubo", "Complete a missão mensal épica.", 10000, { [at(8)]: 3, [at(9)]: 2 }, { [at(10)]: 1 }),
         ],
       };
     }

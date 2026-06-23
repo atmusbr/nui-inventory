@@ -114,34 +114,34 @@ useNuiEvent("Close", () => {
 
 onMounted(() => {
   registerTheme({
-  main: {
-    rgb: true,
-    fromTo: true,
-    hover: true,
-    grayscaleCheck: true,
-    default: "#5865f2",
-  },
-  mainText: { rgb: true, default: "#ffffff" },
-  identity: { rgb: true, default: "#5865f2" },
-  inventory: {
-    variable: "inventory",
-    default: {
-      missions: true,
-      blueprint: true,
-      slots: { max: 100, default: 30, bank: [], gemstone: [] },
+    main: {
+      rgb: true,
+      fromTo: true,
+      hover: true,
+      grayscaleCheck: true,
+      default: "#5865f2",
     },
-  },
-  currency: { variable: "currency", default: "$" },
-  items: { variable: "items", default: {} },
-  shadow: { variable: "shadow", default: true },
-  common: { rgb: true, default: "#6fc66a" },
-  rare: { rgb: true, default: "#6ac6c5" },
-  epic: { rgb: true, default: "#c66a75" },
-  legendary: { rgb: true, default: "#c6986a" },
-  "notifyitem-add-letter": { rgb: true, default: "#dcffe9" },
-  "notifyitem-add-background": { rgb: true, default: "#3fa466" },
-  "notifyitem-remove-letter": { rgb: true, default: "#ffe8e8" },
-  "notifyitem-remove-background": { rgb: true, default: "#ad4443" },
+    mainText: { rgb: true, default: "#ffffff" },
+    identity: { rgb: true, default: "#777777" },
+    inventory: {
+      variable: "inventory",
+      default: {
+        missions: true,
+        blueprint: true,
+        slots: { max: 100, default: 30, bank: [], gemstone: [] },
+      },
+    },
+    currency: { variable: "currency", default: "$" },
+    items: { variable: "items", default: {} },
+    shadow: { variable: "shadow", default: true },
+    common: { rgb: true, default: "#6fc66a" },
+    rare: { rgb: true, default: "#6ac6c5" },
+    epic: { rgb: true, default: "#c66a75" },
+    legendary: { rgb: true, default: "#c6986a" },
+    "notifyitem-add-letter": { rgb: true, default: "#dcffe9" },
+    "notifyitem-add-background": { rgb: true, default: "#3fa466" },
+    "notifyitem-remove-letter": { rgb: true, default: "#ffe8e8" },
+    "notifyitem-remove-background": { rgb: true, default: "#ad4443" },
   });
 });
 </script>

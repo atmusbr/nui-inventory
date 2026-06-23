@@ -4,6 +4,7 @@ import {
   useWindowSize,
   useElementBounding,
   useDebounceFn,
+  useVirtualList,
 } from "@vueuse/core";
 import { theme } from "@stores/theme";
 import Container from "@components/Container.vue";
@@ -98,10 +99,15 @@ const showPlaceholder = computed(
 );
 const displayedOptions = computed(() =>
   [
-    ...(search.value || !props.options || props.options.length === 0
+    ...(!search.value || !props.options || props.options.length === 0
       ? localOptions.value
       : filtered.value),
   ].sort(props.sort),
+);
+
+const { list, containerProps, wrapperProps, scrollTo } = useVirtualList(
+  displayedOptions,
+  { itemHeight: 38, overscan: 10 },
 );
 
 const { width: winW, height: winH } = useWindowSize();
@@ -189,6 +195,12 @@ watch(open, async (value) => {
       updatePosition();
       if (!props.hideSearch && inputSearch.value)
         inputSearch.value.focus({ preventScroll: true });
+      if (selected.value && !Array.isArray(selected.value)) {
+        const index = displayedOptions.value.findIndex(
+          (o) => o.Value === selected.value.Value,
+        );
+        if (index !== -1) scrollTo(index);
+      }
       setTimeout(() => {
         document.addEventListener("scroll", onScroll, true);
       }, 100);
@@ -289,30 +301,37 @@ const select = (option) => {
           </div>
           <div
             v-else
-            class="flex-1 overflow-hidden overflow-y-auto scrollbar-custom space-y-0.5"
+            class="flex-1 overflow-hidden overflow-y-auto scrollbar-custom"
+            v-bind="containerProps"
           >
-            <div
-              v-for="(option, index) in displayedOptions"
-              :key="index"
-              @click="select(option)"
-              :class="[
-                'relative z-10 rounded py-1.5 px-3 cursor-pointer ring-1 transition flex items-center gap-2',
-                isSelected(option)
-                  ? theme.grayscale
-                    ? 'bg-white text-from ring-white'
-                    : 'bg-main ring-main text-mainText'
-                  : theme.grayscale
-                    ? 'text-white/50 ring-transparent hover:bg-white/10 hover:ring-white/50 hover:text-white'
-                    : 'text-white/50 ring-transparent hover:bg-main/10 hover:ring-main/50 hover:text-white',
-              ]"
-            >
-              <img
-                v-if="option.Image"
-                :src="option.Image"
-                loading="lazy"
-                class="size-5 min-w-5"
-              />
-              <p class="truncate">{{ option.Label }}</p>
+            <div v-bind="wrapperProps">
+              <div
+                v-for="item in list"
+                :key="item.index"
+                class="h-[38px] flex items-stretch"
+              >
+                <div
+                  @click="select(item.data)"
+                  :class="[
+                    'flex-1 relative z-10 rounded py-1.5 px-3 mb-[2px] cursor-pointer ring-1 transition flex items-center gap-2',
+                    isSelected(item.data)
+                      ? theme.grayscale
+                        ? 'bg-white text-from ring-white'
+                        : 'bg-main ring-main text-mainText'
+                      : theme.grayscale
+                        ? 'text-white/50 ring-transparent hover:bg-white/10 hover:ring-white/50 hover:text-white'
+                        : 'text-white/50 ring-transparent hover:bg-main/10 hover:ring-main/50 hover:text-white',
+                  ]"
+                >
+                  <img
+                    v-if="item.data.Image"
+                    :src="item.data.Image"
+                    loading="lazy"
+                    class="size-5 min-w-5"
+                  />
+                  <p class="truncate">{{ item.data.Label }}</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

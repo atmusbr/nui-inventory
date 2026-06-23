@@ -6,22 +6,22 @@ const store = useInventory();
 </script>
 
 <template>
-  <Transition name="fade-bottom">
+  <Transition name="fade-left">
     <div
       v-if="store.hotbar"
-      class="absolute z-[9999] bottom-0 pb-24 left-1/2 -translate-x-1/2 grid grid-cols-4 gap-3"
+      class="absolute z-[9999] top-1/2 pl-16 left-0 -translate-y-1/2 grid gap-3 pointer-events-none"
     >
       <div class="relative bg-default rounded-md">
-        <Slot from="primary" slot="0" size="sm" />
+        <Slot from="primary" slot="0" />
       </div>
       <div class="relative bg-default rounded-md">
-        <Slot from="primary" slot="1" size="sm" />
+        <Slot from="primary" slot="1" />
       </div>
       <div class="relative bg-default rounded-md">
-        <Slot from="primary" slot="2" size="sm" />
+        <Slot from="primary" slot="2" />
       </div>
       <div class="relative bg-default rounded-md">
-        <Slot from="primary" slot="3" size="sm" />
+        <Slot from="primary" slot="3" />
       </div>
     </div>
   </Transition>
