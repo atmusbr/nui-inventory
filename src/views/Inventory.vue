@@ -236,7 +236,9 @@ const secondaryGrid = computed(() =>
         />
       </div>
     </div>
-    <div class="w-[44rem] min-w-[44rem] h-full flex flex-col items-stretch gap-6">
+    <div
+      class="w-[44rem] min-w-[44rem] h-full flex flex-col items-stretch gap-6"
+    >
       <div class="flex items-center gap-4">
         <div
           class="rounded-md bg-white/[0.02] ring-1 ring-white/[0.08] size-12 flex items-center justify-center"
@@ -248,7 +250,9 @@ const secondaryGrid = computed(() =>
             <div
               :class="[
                 'rounded py-0.5 px-2 text-xs',
-                theme.grayscale ? 'bg-white text-from' : 'bg-main text-mainText',
+                theme.grayscale
+                  ? 'bg-white text-from'
+                  : 'bg-main text-mainText',
               ]"
             >
               #{{ store.player.passport }}
@@ -339,7 +343,9 @@ const secondaryGrid = computed(() =>
         </button>
       </Transition>
     </div>
-    <div class="w-[44rem] min-w-[44rem] h-full flex flex-col items-stretch gap-6">
+    <div
+      class="w-[44rem] min-w-[44rem] h-full flex flex-col items-stretch gap-6"
+    >
       <div class="flex items-center gap-4">
         <div
           class="rounded-md bg-white/[0.02] ring-1 ring-white/[0.08] size-12 flex items-center justify-center"
@@ -347,7 +353,9 @@ const secondaryGrid = computed(() =>
           <component :is="secondaryIcon" class="size-6" />
         </div>
         <div class="flex-1 overflow-hidden">
-          <h2 class="text-xl font-semibold truncate">{{ store.secondary.name }}</h2>
+          <h2 class="text-xl font-semibold truncate">{{
+            store.secondary.name
+          }}</h2>
           <Weight
             v-if="store.secondary.weight > 0"
             :min="store.secondaryWeight"
@@ -414,8 +422,7 @@ const secondaryGrid = computed(() =>
             >Dinheiro do banco</label
           >
           <p class="w-full pt-7 pb-3 pl-5 pr-12 truncate">
-            {{ theme.currency
-            }}{{ formatNumber(bankPrice || 0) }}
+            {{ theme.currency }}{{ formatNumber(bankPrice || 0) }}
           </p>
           <div
             :class="[
@@ -453,7 +460,9 @@ const secondaryGrid = computed(() =>
             class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none"
             >Diamantes</label
           >
-          <div class="w-full pt-7 pb-3 pl-5 pr-12 flex items-center gap-1 overflow-hidden">
+          <div
+            class="w-full pt-7 pb-3 pl-5 pr-12 flex items-center gap-1 overflow-hidden"
+          >
             <Gem class="size-4 min-w-4" />
             <p class="truncate">
               {{ formatNumber(gemPrice || 0) }}

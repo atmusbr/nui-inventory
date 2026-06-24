@@ -76,7 +76,8 @@ useNuiEvent("Hotbar", (e) => {
 });
 
 useNuiEvent("Identity", (e) => {
-  const { ServerName, Avatar, Passport, Name, Blood, Nationality, Expedition } = e;
+  const { ServerName, Avatar, Passport, Name, Blood, Nationality, Expedition } =
+    e;
   store.identity.serverName = ServerName;
   store.identity.avatar = Avatar;
   store.identity.passport = Passport;
@@ -150,7 +151,9 @@ onMounted(() => {
   <div class="size-full flex items-center justify-center">
     <Transition name="fade">
       <Base
-        v-if="store.display && route.name !== 'Buttons' && route.name !== 'Identity'"
+        v-if="
+          store.display && route.name !== 'Buttons' && route.name !== 'Identity'
+        "
       />
     </Transition>
     <Transition name="fade-left" appear>

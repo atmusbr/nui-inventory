@@ -52,21 +52,128 @@ const FALLBACK_THEME = {
     },
   },
   items: {
-    water: { Index: "water", Name: "Água", Weight: 0.5, Rarity: "common", Description: "Garrafa de água mineral.", Economy: 5 },
-    bread: { Index: "bread", Name: "Pão", Weight: 0.3, Rarity: "common", Description: "Pão fresco da padaria.", Economy: 8 },
-    burger: { Index: "burger", Name: "Hambúrguer", Weight: 0.6, Rarity: "common", Description: "Recupera fome.", Economy: 25 },
-    coffee: { Index: "coffee", Name: "Café", Weight: 0.2, Rarity: "common", Description: "Mantém você acordado.", Economy: 10 },
-    bandage: { Index: "bandage", Name: "Bandagem", Weight: 0.1, Rarity: "common", Description: "Estanca sangramentos.", Economy: 30 },
-    phone: { Index: "phone", Name: "Celular", Weight: 1, Rarity: "rare", Description: "Smartphone moderno.", Economy: 850 },
-    radio: { Index: "radio", Name: "Rádio", Weight: 1.2, Rarity: "rare", Description: "Comunicação por frequência.", Economy: 400 },
-    watch: { Index: "watch", Name: "Relógio", Weight: 0.4, Rarity: "rare", Description: "Relógio de luxo.", Economy: 1200 },
-    lockpick: { Index: "lockpick", Name: "Lockpick", Weight: 0.3, Rarity: "rare", Description: "Abre fechaduras simples.", Economy: 150 },
-    medkit: { Index: "medkit", Name: "Kit Médico", Weight: 2, Rarity: "epic", Description: "Cura ferimentos graves.", Economy: 2500 },
-    pistol: { Index: "pistol", Name: "Pistola", Weight: 2.5, Rarity: "epic", Description: "Arma de fogo curta.", Economy: 8000, AdminLevel: 5 },
-    ammo: { Index: "ammo", Name: "Munição", Weight: 0.05, Rarity: "epic", Description: "Caixa de munição 9mm.", Economy: 300 },
-    rifle: { Index: "rifle", Name: "Fuzil", Weight: 5, Rarity: "legendary", Description: "Arma de fogo longa.", Economy: 35000, AdminLevel: 8 },
-    gold: { Index: "gold", Name: "Barra de Ouro", Weight: 8, Rarity: "legendary", Description: "Ouro puro.", Economy: 50000 },
-    diamond: { Index: "diamond", Name: "Diamante", Weight: 0.1, Rarity: "legendary", Description: "Pedra preciosa.", Economy: 75000 },
+    water: {
+      Index: "water",
+      Name: "Água",
+      Weight: 0.5,
+      Rarity: "common",
+      Description: "Garrafa de água mineral.",
+      Economy: 5,
+    },
+    bread: {
+      Index: "bread",
+      Name: "Pão",
+      Weight: 0.3,
+      Rarity: "common",
+      Description: "Pão fresco da padaria.",
+      Economy: 8,
+    },
+    burger: {
+      Index: "burger",
+      Name: "Hambúrguer",
+      Weight: 0.6,
+      Rarity: "common",
+      Description: "Recupera fome.",
+      Economy: 25,
+    },
+    coffee: {
+      Index: "coffee",
+      Name: "Café",
+      Weight: 0.2,
+      Rarity: "common",
+      Description: "Mantém você acordado.",
+      Economy: 10,
+    },
+    bandage: {
+      Index: "bandage",
+      Name: "Bandagem",
+      Weight: 0.1,
+      Rarity: "common",
+      Description: "Estanca sangramentos.",
+      Economy: 30,
+    },
+    phone: {
+      Index: "phone",
+      Name: "Celular",
+      Weight: 1,
+      Rarity: "rare",
+      Description: "Smartphone moderno.",
+      Economy: 850,
+    },
+    radio: {
+      Index: "radio",
+      Name: "Rádio",
+      Weight: 1.2,
+      Rarity: "rare",
+      Description: "Comunicação por frequência.",
+      Economy: 400,
+    },
+    watch: {
+      Index: "watch",
+      Name: "Relógio",
+      Weight: 0.4,
+      Rarity: "rare",
+      Description: "Relógio de luxo.",
+      Economy: 1200,
+    },
+    lockpick: {
+      Index: "lockpick",
+      Name: "Lockpick",
+      Weight: 0.3,
+      Rarity: "rare",
+      Description: "Abre fechaduras simples.",
+      Economy: 150,
+    },
+    medkit: {
+      Index: "medkit",
+      Name: "Kit Médico",
+      Weight: 2,
+      Rarity: "epic",
+      Description: "Cura ferimentos graves.",
+      Economy: 2500,
+    },
+    pistol: {
+      Index: "pistol",
+      Name: "Pistola",
+      Weight: 2.5,
+      Rarity: "epic",
+      Description: "Arma de fogo curta.",
+      Economy: 8000,
+      AdminLevel: 5,
+    },
+    ammo: {
+      Index: "ammo",
+      Name: "Munição",
+      Weight: 0.05,
+      Rarity: "epic",
+      Description: "Caixa de munição 9mm.",
+      Economy: 300,
+    },
+    rifle: {
+      Index: "rifle",
+      Name: "Fuzil",
+      Weight: 5,
+      Rarity: "legendary",
+      Description: "Arma de fogo longa.",
+      Economy: 35000,
+      AdminLevel: 8,
+    },
+    gold: {
+      Index: "gold",
+      Name: "Barra de Ouro",
+      Weight: 8,
+      Rarity: "legendary",
+      Description: "Ouro puro.",
+      Economy: 50000,
+    },
+    diamond: {
+      Index: "diamond",
+      Name: "Diamante",
+      Weight: 0.1,
+      Rarity: "legendary",
+      Description: "Pedra preciosa.",
+      Economy: 75000,
+    },
   },
 };
 
@@ -84,7 +191,10 @@ function withDefaults(t) {
     inventory: {
       ...f.inventory,
       ...(t.inventory || {}),
-      slots: { ...f.inventory.slots, ...((t.inventory && t.inventory.slots) || {}) },
+      slots: {
+        ...f.inventory.slots,
+        ...((t.inventory && t.inventory.slots) || {}),
+      },
     },
     items: t.items && Object.keys(t.items).length ? t.items : f.items,
   };
@@ -176,8 +286,16 @@ const MISSIONS_LEVELS = [0, 1000, 3000, 6000, 10000, 15000];
 export function buildBlueprintOpen() {
   const theme = currentTheme();
   return {
-    Primary: { Data: randomFill(itemIds(theme), randInt(8, 14), 30), MaxWeight: 60, Slots: 30 },
-    Secondary: { Data: blueprintFill(theme, randInt(6, 10)), MaxWeight: 0, Slots: 25 },
+    Primary: {
+      Data: randomFill(itemIds(theme), randInt(8, 14), 30),
+      MaxWeight: 60,
+      Slots: 30,
+    },
+    Secondary: {
+      Data: blueprintFill(theme, randInt(6, 10)),
+      MaxWeight: 0,
+      Slots: 25,
+    },
   };
 }
 
@@ -202,12 +320,24 @@ export async function mockFetch(method, data = {}, resource) {
       const type = store.type;
       if (type === "Shops") {
         return {
-          Primary: { Data: randomFill(ids, randInt(10, 18), 30), MaxWeight: 60, Slots: 30 },
-          Secondary: { Data: shopFill(theme, randInt(10, 18)), MaxWeight: 0, Slots: 25 },
+          Primary: {
+            Data: randomFill(ids, randInt(10, 18), 30),
+            MaxWeight: 60,
+            Slots: 30,
+          },
+          Secondary: {
+            Data: shopFill(theme, randInt(10, 18)),
+            MaxWeight: 0,
+            Slots: 25,
+          },
         };
       }
       return {
-        Primary: { Data: randomFill(ids, randInt(12, 20), 30), MaxWeight: 60, Slots: 30 },
+        Primary: {
+          Data: randomFill(ids, randInt(12, 20), 30),
+          MaxWeight: 60,
+          Slots: 30,
+        },
         Secondary: {
           Data: randomFill(ids, randInt(6, 12), 25),
           MaxWeight: type === "Inspect" || type === "Chest" ? 120 : 0,
@@ -230,15 +360,46 @@ export async function mockFetch(method, data = {}, resource) {
         Experience: 4200,
         Levels: MISSIONS_LEVELS,
         Daily: [
-          mission("Primeiros Passos", "Colete itens básicos pela cidade.", 500, { [at(0)]: 5, [at(1)]: 3 }, { [at(2)]: 100 }),
-          mission("Veterano", "Missão já resgatada.", 1000, { [at(3)]: 1 }, { [at(5)]: 500 }, true),
+          mission(
+            "Primeiros Passos",
+            "Colete itens básicos pela cidade.",
+            500,
+            { [at(0)]: 5, [at(1)]: 3 },
+            { [at(2)]: 100 },
+          ),
+          mission(
+            "Veterano",
+            "Missão já resgatada.",
+            1000,
+            { [at(3)]: 1 },
+            { [at(5)]: 500 },
+            true,
+          ),
         ],
         Weekly: [
-          mission("Caçador de Tesouros", "Encontre um item lendário.", 2500, { [at(14)]: 1 }, { [at(13)]: 1, [at(11)]: 2 }),
-          mission("Contrabandista", "Transporte mercadorias ilegais.", 3500, { [at(4)]: 10, [at(6)]: 5 }, { [at(7)]: 2 }),
+          mission(
+            "Caçador de Tesouros",
+            "Encontre um item lendário.",
+            2500,
+            { [at(14)]: 1 },
+            { [at(13)]: 1, [at(11)]: 2 },
+          ),
+          mission(
+            "Contrabandista",
+            "Transporte mercadorias ilegais.",
+            3500,
+            { [at(4)]: 10, [at(6)]: 5 },
+            { [at(7)]: 2 },
+          ),
         ],
         Monthly: [
-          mission("O Grande Roubo", "Complete a missão mensal épica.", 10000, { [at(8)]: 3, [at(9)]: 2 }, { [at(10)]: 1 }),
+          mission(
+            "O Grande Roubo",
+            "Complete a missão mensal épica.",
+            10000,
+            { [at(8)]: 3, [at(9)]: 2 },
+            { [at(10)]: 1 },
+          ),
         ],
       };
     }
@@ -252,7 +413,10 @@ export async function mockFetch(method, data = {}, resource) {
             Resource: "inventory",
             Right: "Receitas",
             Force: store.force,
-            Player: { Passport: store.player.passport, Name: store.player.name },
+            Player: {
+              Passport: store.player.passport,
+              Name: store.player.name,
+            },
             ...buildBlueprintOpen(),
           }),
         0,
@@ -267,7 +431,10 @@ export async function mockFetch(method, data = {}, resource) {
             Type: "Inventory",
             Resource: "inventory",
             Right: store.secondary.name || "Mochila",
-            Player: { Passport: store.player.passport, Name: store.player.name },
+            Player: {
+              Passport: store.player.passport,
+              Name: store.player.name,
+            },
           }),
         0,
       );
@@ -331,7 +498,8 @@ export function startMock() {
     open,
     chest: () => open({ Type: "Chest", Right: "Baú" }),
     inspect: () => open({ Type: "Inspect", Right: "John Doe" }),
-    shop: (mode = "Buy") => open({ Type: "Shops", Mode: mode, Right: "Loja 24h" }),
+    shop: (mode = "Buy") =>
+      open({ Type: "Shops", Mode: mode, Right: "Loja 24h" }),
     blueprint: () =>
       send("Open", {
         Type: "Blueprint",
@@ -344,7 +512,11 @@ export function startMock() {
       open({ Admin: { Spawn: ["all", "area", "player"], Level: 10 } }),
     close: () => send("Close"),
     notify: (type = "verde") =>
-      send("Notify", { Title: "Teste", Message: "Mensagem de <b>exemplo</b>.", Type: type }),
+      send("Notify", {
+        Title: "Teste",
+        Message: "Mensagem de <b>exemplo</b>.",
+        Type: type,
+      }),
     notifyItem: (id, amount = 5) =>
       send("NotifyItem", {
         Index: `${id || itemIds(currentTheme())[0]}-x`,

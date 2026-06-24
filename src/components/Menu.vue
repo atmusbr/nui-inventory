@@ -21,11 +21,7 @@ const onClick = (which) => {
     if (route.name === "Missions") return;
     router.push({ name: "Missions" });
   } else if (which === "learning") {
-    if (
-      route.name === "Inventory" &&
-      store.type === "Blueprint" &&
-      store.force
-    )
+    if (route.name === "Inventory" && store.type === "Blueprint" && store.force)
       return;
     store.blueprint();
   }

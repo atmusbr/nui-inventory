@@ -1,5 +1,13 @@
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted, nextTick, inject } from "vue";
+import {
+  ref,
+  computed,
+  watch,
+  onMounted,
+  onUnmounted,
+  nextTick,
+  inject,
+} from "vue";
 import {
   useWindowSize,
   useElementBounding,
@@ -95,7 +103,8 @@ const filtered = computed(() =>
   ),
 );
 const showPlaceholder = computed(
-  () => !selected.value || Array.isArray(selected.value) || !selected.value.Label,
+  () =>
+    !selected.value || Array.isArray(selected.value) || !selected.value.Label,
 );
 const displayedOptions = computed(() =>
   [
@@ -249,11 +258,16 @@ const select = (option) => {
       ]"
       @click="toggle"
     >
-      <label class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none">
+      <label
+        class="absolute top-3 left-5 text-white/50 text-xs pointer-events-none"
+      >
         {{ label }}
       </label>
       <div
-        :class="['w-full pr-10 rounded flex items-center gap-2', { 'text-white/50': showPlaceholder }]"
+        :class="[
+          'w-full pr-10 rounded flex items-center gap-2',
+          { 'text-white/50': showPlaceholder },
+        ]"
       >
         <img
           v-if="!showPlaceholder && selected?.Image"
@@ -292,8 +306,10 @@ const select = (option) => {
           <div
             v-else-if="
               search &&
-              (search || !options || options.length === 0 ? localOptions : filtered)
-                .length <= 0
+              (search || !options || options.length === 0
+                ? localOptions
+                : filtered
+              ).length <= 0
             "
             class="w-full h-24 flex items-center justify-center text-center text-white/50"
           >

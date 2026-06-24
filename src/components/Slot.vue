@@ -112,9 +112,7 @@ const startDrag = (e) => {
     store.draggingItem = {
       isDragging: false,
       item: itemData.value,
-      amount: store.amount
-        ? Math.min(parseInt(store.amount), raw.amount)
-        : 1,
+      amount: store.amount ? Math.min(parseInt(store.amount), raw.amount) : 1,
       fromAmount: raw.amount,
       slot: props.slot,
       from: props.from,
@@ -199,9 +197,7 @@ const onDropLeave = () => {
       <Lock
         :class="[
           'size-8 transition',
-          isLocked
-            ? 'text-white/75 group-hover:text-white'
-            : 'text-white/30',
+          isLocked ? 'text-white/75 group-hover:text-white' : 'text-white/30',
         ]"
       />
     </div>
@@ -244,10 +240,7 @@ const onDropLeave = () => {
           {{ itemData.Name }}
         </p>
         <div
-          :class="[
-            'relative text-white/50',
-            isSm ? 'text-3xs' : 'text-2xs',
-          ]"
+          :class="['relative text-white/50', isSm ? 'text-3xs' : 'text-2xs']"
         >
           <p
             :class="[
@@ -296,9 +289,7 @@ const onDropLeave = () => {
         ></div>
         <div
           v-if="showDurability"
-          :class="[
-            'absolute left-0 bottom-0 px-2 pb-1 z-10 w-full',
-          ]"
+          :class="['absolute left-0 bottom-0 px-2 pb-1 z-10 w-full']"
         >
           <div class="w-full h-1 bg-black/50 rounded-full overflow-hidden">
             <div

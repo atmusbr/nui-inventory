@@ -28,7 +28,9 @@ defineProps({
     <p
       :class="[
         'truncate text-[0.8rem] font-medium text-black/85',
-        { 'font-herr-von-muellerhoff text-3xl -mb-2.5 font-normal': calligraphy },
+        {
+          'font-herr-von-muellerhoff text-3xl -mb-2.5 font-normal': calligraphy,
+        },
       ]"
     >
       {{ value }}

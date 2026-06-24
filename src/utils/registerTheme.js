@@ -3,15 +3,23 @@ import useColors from "./useColors";
 import { theme } from "@stores/theme";
 
 /**
- * Busca o tema (cores/config) no server e aplica as variáveis CSS, derivando
- * tons de hover, detectando escala de cinza e preenchendo o estado reativo.
+ * Busca o tema (cores) no server e aplica as variáveis CSS, derivando tons de
+ * hover, detectando escala de cinza e preenchendo o estado reativo `theme`.
  *
  * @param {Record<string, { rgb?: boolean, fromTo?: boolean, hover?: boolean, grayscaleCheck?: boolean, variable?: string, default?: any }>} config
  */
 export default async function registerTheme(config) {
   const { hexToRgb, rgbToHsl, hslToRgb, darkenColor } = useColors;
 
-  let response = await fetchNui("Theme", {}, "vrp");
+  // Falha no callback "Theme" (ausente/erro) não pode quebrar o tema: cai no
+  // fallback de defaults abaixo.
+  let response;
+  try {
+    response = await fetchNui("Theme", {}, "vrp");
+  } catch {
+    response = null;
+  }
+
   if (!response) {
     response = {
       main: "#5865f2",
@@ -62,7 +70,11 @@ export default async function registerTheme(config) {
       );
     }
     if (conf.fromTo) {
-      const from = hslToRgb(hsl.h, hsl.s === 0 ? hsl.s : baseFrom.s, baseFrom.l);
+      const from = hslToRgb(
+        hsl.h,
+        hsl.s === 0 ? hsl.s : baseFrom.s,
+        baseFrom.l,
+      );
       const to = hslToRgb(hsl.h, hsl.s === 0 ? hsl.s : baseTo.s, baseTo.l);
       document.documentElement.style.setProperty(
         "--from",

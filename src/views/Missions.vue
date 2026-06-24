@@ -23,8 +23,8 @@ const levels = ref([]);
 const experience = ref(0);
 
 const tabs = {
-  Daily:   { label: "Diária" },
-  Weekly:  { label: "Semanal" },
+  Daily: { label: "Diária" },
+  Weekly: { label: "Semanal" },
   Monthly: { label: "Mensal" },
 };
 const open = ref("Daily");
@@ -54,14 +54,15 @@ const hasMissions = computed(
     missions.value.Monthly.length > 0,
 );
 
-const sorted = computed(() => (type) =>
-  [...(missions.value[type] || [])]
-    .map((m, i) => ({ ...m, Index: i }))
-    .sort((a, b) =>
-      a.Active !== b.Active
-        ? (a.Active ? 1 : 0) - (b.Active ? 1 : 0)
-        : a.Title.localeCompare(b.Title),
-    ),
+const sorted = computed(
+  () => (type) =>
+    [...(missions.value[type] || [])]
+      .map((m, i) => ({ ...m, Index: i }))
+      .sort((a, b) =>
+        a.Active !== b.Active
+          ? (a.Active ? 1 : 0) - (b.Active ? 1 : 0)
+          : a.Title.localeCompare(b.Title),
+      ),
 );
 
 const rescue = (index, type) => {
@@ -82,7 +83,8 @@ const rescue = (index, type) => {
 
 onMounted(() => {
   store.hideTooltip();
-  if (!theme.value.inventory.missions) return router.push({ name: "Inventory" });
+  if (!theme.value.inventory.missions)
+    return router.push({ name: "Inventory" });
   loading.value = true;
   fetchNui("Missions")
     .then((data) => {
@@ -103,7 +105,10 @@ onMounted(() => {
 <template>
   <div class="w-[80rem] h-[45.625rem] flex flex-col z-20 overflow-hidden">
     <Loading v-if="loading" text="Carregando missões..." />
-    <Empty v-else-if="sorted.length <= 0" text="Não há nenhuma missão disponível." />
+    <Empty
+      v-else-if="sorted.length <= 0"
+      text="Não há nenhuma missão disponível."
+    />
     <template v-else>
       <div class="pr-3">
         <div
@@ -127,10 +132,15 @@ onMounted(() => {
                 :stroke-width="3"
                 :stroke-dasharray="circumference"
                 :stroke-dashoffset="circumference * ((100 - progress) / 100)"
-                :class="['transition-all', theme.grayscale ? 'stroke-white' : 'stroke-main']"
+                :class="[
+                  'transition-all',
+                  theme.grayscale ? 'stroke-white' : 'stroke-main',
+                ]"
               />
             </svg>
-            <p class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 font-semibold">
+            <p
+              class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 font-semibold"
+            >
               {{ currentLevel + 1 }}
             </p>
           </div>
@@ -143,7 +153,10 @@ onMounted(() => {
             </div>
             <div class="rounded h-1.5 w-full bg-white/5 overflow-hidden">
               <div
-                :class="['h-full rounded', theme.grayscale ? 'bg-white' : 'bg-main']"
+                :class="[
+                  'h-full rounded',
+                  theme.grayscale ? 'bg-white' : 'bg-main',
+                ]"
                 :style="{ width: progress + '%' }"
               ></div>
             </div>
@@ -184,7 +197,9 @@ onMounted(() => {
               :key="`${type}-${mission.Index}`"
               :class="[
                 'bg-white/[0.02] ring-1 ring-white/[0.08] rounded-md flex items-stretch gap-4 py-4 px-6',
-                mission.Active ? 'opacity-50' : 'transition hover:bg-white/5 hover:ring-white/10',
+                mission.Active
+                  ? 'opacity-50'
+                  : 'transition hover:bg-white/5 hover:ring-white/10',
               ]"
             >
               <div class="flex-1 flex flex-col items-start">
@@ -201,11 +216,16 @@ onMounted(() => {
                         ? 'hover:bg-white hover:text-from hover:ring-white'
                         : 'hover:bg-main hover:text-mainText hover:ring-main',
                   ]"
-                  :disabled="rescuing[`${type}-${mission.Index}`] || mission.Active"
+                  :disabled="
+                    rescuing[`${type}-${mission.Index}`] || mission.Active
+                  "
                   @click="rescue(mission.Index, type)"
                 >
                   <p>{{ mission.Active ? "Resgatado" : "Resgatar" }}</p>
-                  <Spinner v-if="rescuing[`${type}-${mission.Index}`]" class="size-4 min-w-4" />
+                  <Spinner
+                    v-if="rescuing[`${type}-${mission.Index}`]"
+                    class="size-4 min-w-4"
+                  />
                 </button>
               </div>
               <div class="grid gap-1 auto-rows-min">

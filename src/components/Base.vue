@@ -60,13 +60,17 @@ onUnmounted(() => {
           <div
             :class="[
               'absolute top-0 left-0 -translate-y-1/2 -translate-x-1/2 size-[81rem] opacity-40',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <div
             :class="[
               'absolute bottom-0 right-0 translate-y-1/2 translate-x-1/2 size-[81rem] opacity-40',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
         </div>

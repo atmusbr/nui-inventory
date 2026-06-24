@@ -15,7 +15,9 @@ const props = defineProps({
 const store = useInventory();
 const rarities = ["common", "rare", "epic", "legendary"];
 
-const hasRarity = computed(() => props.rarity && rarities.includes(props.rarity));
+const hasRarity = computed(
+  () => props.rarity && rarities.includes(props.rarity),
+);
 const canHover = computed(
   () => !store.draggingItem || !store.draggingItem.isDragging,
 );
@@ -110,7 +112,10 @@ const iconClass = computed(() => {
       <Corner
         :class="[
           'absolute bottom-0 right-0 z-0 opacity-50',
-          [iconClass, size == 'xs' ? 'size-4' : size == 'sm' ? 'size-5' : 'size-6'],
+          [
+            iconClass,
+            size == 'xs' ? 'size-4' : size == 'sm' ? 'size-5' : 'size-6',
+          ],
         ]"
       />
       <slot />

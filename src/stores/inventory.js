@@ -246,7 +246,11 @@ export const useInventory = defineStore("settings", () => {
     if (!from.value.slot || !target.value.slot || !itemFrom.value) return;
     const current = itemFrom.value;
     const qty = full ? current.amount : treatAmount.value;
-    let payload = { Item: itemFrom.value.key, Slot: from.value.slot, Amount: qty };
+    let payload = {
+      Item: itemFrom.value.key,
+      Slot: from.value.slot,
+      Amount: qty,
+    };
     let stack = false;
     if (type.value === "Chest" || type.value === "Inspect") {
       if (toEmpty) {
@@ -260,7 +264,8 @@ export const useInventory = defineStore("settings", () => {
         target.value.side = "secondary";
         target.value.slot = slot;
       } else
-        stack = !!itemTarget.value && itemFrom.value.key === itemTarget.value.key;
+        stack =
+          !!itemTarget.value && itemFrom.value.key === itemTarget.value.key;
       payload.Target = target.value.slot;
     }
     blocked.value = true;
@@ -286,12 +291,16 @@ export const useInventory = defineStore("settings", () => {
             const hasTarget = !!itemTarget.value;
             if (hasTarget && itemTarget.value) {
               const tItem = itemTarget.value;
-              if (Array.isArray(dst)) dst[parseInt(target.value.slot)] = itemFrom.value;
+              if (Array.isArray(dst))
+                dst[parseInt(target.value.slot)] = itemFrom.value;
               else dst[target.value.slot] = itemFrom.value;
               src[from.value.slot] = tItem;
             } else {
               if (Array.isArray(dst))
-                dst[parseInt(target.value.slot)] = { ...itemFrom.value, amount: qty };
+                dst[parseInt(target.value.slot)] = {
+                  ...itemFrom.value,
+                  amount: qty,
+                };
               else dst[target.value.slot] = { ...itemFrom.value, amount: qty };
               const fItem = src[from.value.slot];
               if (fItem) {
@@ -341,7 +350,8 @@ export const useInventory = defineStore("settings", () => {
       payload.Slot = from.value.slot;
       payload.Item = itemFrom.value.key;
     }
-    let stack = !!itemTarget.value && itemFrom.value.key === itemTarget.value.key;
+    let stack =
+      !!itemTarget.value && itemFrom.value.key === itemTarget.value.key;
     if (
       (type.value === "Inventory" ||
         type.value === "Inspect" ||
@@ -490,19 +500,22 @@ export const useInventory = defineStore("settings", () => {
     },
     use: (full) => {
       if (from.value.side !== "primary" || !from.value.slot) return;
-      const qty = full && itemFrom.value ? itemFrom.value.amount : treatAmount.value;
+      const qty =
+        full && itemFrom.value ? itemFrom.value.amount : treatAmount.value;
       fetchNui("Use", { Slot: from.value.slot, Amount: qty });
       amount.value = "";
     },
     send: (full) => {
       if (from.value.side !== "primary" || !from.value.slot) return;
-      const qty = full && itemFrom.value ? itemFrom.value.amount : treatAmount.value;
+      const qty =
+        full && itemFrom.value ? itemFrom.value.amount : treatAmount.value;
       fetchNui("Send", { Slot: from.value.slot, Amount: qty });
       amount.value = "";
     },
     destroy: (full) => {
       if (from.value.side !== "primary" || !from.value.slot) return;
-      const qty = full && itemFrom.value ? itemFrom.value.amount : treatAmount.value;
+      const qty =
+        full && itemFrom.value ? itemFrom.value.amount : treatAmount.value;
       fetchNui("Destroy", { Slot: from.value.slot, Amount: qty });
       amount.value = "";
     },

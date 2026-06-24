@@ -48,7 +48,9 @@ const onClick = () => {
           active
             ? ''
             : 'text-white/60' +
-              (store.blocked ? '' : ' transition-colors group-hover:text-white'),
+              (store.blocked
+                ? ''
+                : ' transition-colors group-hover:text-white'),
         ]"
       >
         {{ title }}
@@ -58,7 +60,8 @@ const onClick = () => {
           'text-xs transition-colors',
           active
             ? 'text-white/50'
-            : 'text-white/30' + (store.blocked ? '' : ' group-hover:text-white/50'),
+            : 'text-white/30' +
+              (store.blocked ? '' : ' group-hover:text-white/50'),
         ]"
       >
         {{ description }}

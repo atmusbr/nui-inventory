@@ -56,11 +56,15 @@ onUnmounted(() => {
       :style="style"
     >
       <div v-if="store.tooltip.item">
-        <h3 class="text-lg font-semibold">{{ store.tooltip.item.Data.Name }}</h3>
+        <h3 class="text-lg font-semibold">{{
+          store.tooltip.item.Data.Name
+        }}</h3>
         <p
           v-if="store.tooltip.item.desc || store.tooltip.item.Data.Description"
           class="text-white/50 text-xs mt-1"
-          v-html="store.tooltip.item.desc || store.tooltip.item.Data.Description"
+          v-html="
+            store.tooltip.item.desc || store.tooltip.item.Data.Description
+          "
         ></p>
         <div class="border-t border-white/10 my-3"></div>
         <template
@@ -73,7 +77,9 @@ onUnmounted(() => {
         >
           <div class="grid gap-2">
             <template
-              v-for="[key, qty] in Object.entries(store.tooltip.item.required || {})"
+              v-for="[key, qty] in Object.entries(
+                store.tooltip.item.required || {},
+              )"
               :key="`crafting-${store.tooltip.item.key}-${key}`"
             >
               <div
@@ -82,11 +88,14 @@ onUnmounted(() => {
                   'relative overflow-hidden bg-white/5 ring-1 ring-white/[0.08] rounded-md py-1 px-2 text-xs text-white/50 leading-5 flex items-center gap-2 bg-gradient-to-l',
                   {
                     'from-common/10':
-                      theme.items[key].Rarity && 'common' == theme.items[key].Rarity,
+                      theme.items[key].Rarity &&
+                      'common' == theme.items[key].Rarity,
                     'from-rare/10':
-                      theme.items[key].Rarity && 'rare' == theme.items[key].Rarity,
+                      theme.items[key].Rarity &&
+                      'rare' == theme.items[key].Rarity,
                     'from-epic/10':
-                      theme.items[key].Rarity && 'epic' == theme.items[key].Rarity,
+                      theme.items[key].Rarity &&
+                      'epic' == theme.items[key].Rarity,
                     'from-legendary/10':
                       theme.items[key].Rarity &&
                       'legendary' == theme.items[key].Rarity,
@@ -104,11 +113,14 @@ onUnmounted(() => {
                     'relative truncate',
                     {
                       'text-common':
-                        theme.items[key].Rarity && 'common' == theme.items[key].Rarity,
+                        theme.items[key].Rarity &&
+                        'common' == theme.items[key].Rarity,
                       'text-rare':
-                        theme.items[key].Rarity && 'rare' == theme.items[key].Rarity,
+                        theme.items[key].Rarity &&
+                        'rare' == theme.items[key].Rarity,
                       'text-epic':
-                        theme.items[key].Rarity && 'epic' == theme.items[key].Rarity,
+                        theme.items[key].Rarity &&
+                        'epic' == theme.items[key].Rarity,
                       'text-legendary':
                         theme.items[key].Rarity &&
                         'legendary' == theme.items[key].Rarity,
@@ -119,16 +131,22 @@ onUnmounted(() => {
                   {{ theme.items[key].Name }}
                 </p>
                 <Corner
-                  v-if="theme.items[key].Rarity && rarityNames[theme.items[key].Rarity]"
+                  v-if="
+                    theme.items[key].Rarity &&
+                    rarityNames[theme.items[key].Rarity]
+                  "
                   :class="[
                     'absolute bottom-0 right-0 z-0 size-3',
                     {
                       'text-common':
-                        theme.items[key].Rarity && 'common' == theme.items[key].Rarity,
+                        theme.items[key].Rarity &&
+                        'common' == theme.items[key].Rarity,
                       'text-rare':
-                        theme.items[key].Rarity && 'rare' == theme.items[key].Rarity,
+                        theme.items[key].Rarity &&
+                        'rare' == theme.items[key].Rarity,
                       'text-epic':
-                        theme.items[key].Rarity && 'epic' == theme.items[key].Rarity,
+                        theme.items[key].Rarity &&
+                        'epic' == theme.items[key].Rarity,
                       'text-legendary':
                         theme.items[key].Rarity &&
                         'legendary' == theme.items[key].Rarity,
@@ -184,7 +202,10 @@ onUnmounted(() => {
             >
           </div>
           <div
-            v-if="store.tooltip.item.Data.Economy && store.tooltip.item.Data.Economy > 0"
+            v-if="
+              store.tooltip.item.Data.Economy &&
+              store.tooltip.item.Data.Economy > 0
+            "
             class="flex items-center justify-between gap-2"
           >
             <span class="text-white/50">Economia:</span>

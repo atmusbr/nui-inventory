@@ -160,7 +160,9 @@ function notifyItem(sign) {
         <span>Admin (spawn itens)</span>
       </label>
       <div class="dev__row">
-        <button class="dev__btn dev__btn--primary" @click="openInventory">Abrir</button>
+        <button class="dev__btn dev__btn--primary" @click="openInventory"
+          >Abrir</button
+        >
         <button class="dev__btn" @click="reroll">Sortear</button>
       </div>
 
@@ -169,7 +171,9 @@ function notifyItem(sign) {
         <button class="dev__btn" @click="goMissions">Missões</button>
         <button class="dev__btn" @click="identity">Identidade</button>
         <button class="dev__btn" @click="buttons">Botões</button>
-        <button class="dev__btn dev__btn--danger" @click="store.close()">Fechar</button>
+        <button class="dev__btn dev__btn--danger" @click="store.close()"
+          >Fechar</button
+        >
       </div>
       <div class="dev__row dev__row--3">
         <button class="dev__btn" @click="send('Hotbar', null)">Hotbar -</button>
@@ -199,9 +203,39 @@ function notifyItem(sign) {
 
       <div class="dev__title">Notificações</div>
       <div class="dev__row dev__row--3">
-        <button class="dev__btn dev__btn--green" @click="send('Notify', { Title: 'Sucesso', Message: 'Mensagem de <b>exemplo</b>.', Type: 'verde' })">Verde</button>
-        <button class="dev__btn dev__btn--yellow" @click="send('Notify', { Title: 'Aviso', Message: 'Mensagem de <b>exemplo</b>.', Type: 'amarelo' })">Amar.</button>
-        <button class="dev__btn dev__btn--danger" @click="send('Notify', { Title: 'Erro', Message: 'Mensagem de <b>exemplo</b>.', Type: 'vermelho' })">Verm.</button>
+        <button
+          class="dev__btn dev__btn--green"
+          @click="
+            send('Notify', {
+              Title: 'Sucesso',
+              Message: 'Mensagem de <b>exemplo</b>.',
+              Type: 'verde',
+            })
+          "
+          >Verde</button
+        >
+        <button
+          class="dev__btn dev__btn--yellow"
+          @click="
+            send('Notify', {
+              Title: 'Aviso',
+              Message: 'Mensagem de <b>exemplo</b>.',
+              Type: 'amarelo',
+            })
+          "
+          >Amar.</button
+        >
+        <button
+          class="dev__btn dev__btn--danger"
+          @click="
+            send('Notify', {
+              Title: 'Erro',
+              Message: 'Mensagem de <b>exemplo</b>.',
+              Type: 'vermelho',
+            })
+          "
+          >Verm.</button
+        >
       </div>
       <div class="dev__row">
         <label class="dev__field" style="flex: 1">
@@ -214,8 +248,12 @@ function notifyItem(sign) {
         </label>
       </div>
       <div class="dev__row">
-        <button class="dev__btn dev__btn--green" @click="notifyItem(1)">+ Recebeu</button>
-        <button class="dev__btn dev__btn--danger" @click="notifyItem(-1)">- Enviou</button>
+        <button class="dev__btn dev__btn--green" @click="notifyItem(1)"
+          >+ Recebeu</button
+        >
+        <button class="dev__btn dev__btn--danger" @click="notifyItem(-1)"
+          >- Enviou</button
+        >
       </div>
     </div>
   </div>
