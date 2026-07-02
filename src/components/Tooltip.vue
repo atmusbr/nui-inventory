@@ -34,6 +34,87 @@ const style = computed(() => {
   return { left: `${left}px`, top: `${top}px`, transform: "translate(0, 0)" };
 });
 
+const requiredItems = computed(() => {
+	if (!store.tooltip.item?.required) {
+		return [];
+	}
+
+	return Object.entries(store.tooltip.item.required)
+		.map(([key, amount]) => {
+			const data = theme.value.items[key];
+			return data
+				? { key, amount, data }
+				: null;
+		})
+		.filter(Boolean);
+});
+
+const itemProgress = computed(() => {
+	const item = store.tooltip.item;
+
+	if (!item) return null;
+
+	if (typeof item.charges === "number")
+		return Math.max(0, Math.min(100, item.charges));
+
+	if (typeof item.durability === "number") {
+		const maxDuration = 3600 * (item.days || 1);
+		const percentage = ((maxDuration - Math.min(maxDuration, item.durability + store.activeTime)) / maxDuration) * 100;
+		return Math.max(0, Math.min(100, percentage));
+	}
+
+	return null;
+});
+
+const itemProgressColor = computed(() => {
+	if (typeof itemProgress.value !== "number")
+		return "#4b9127";
+
+	const progress = itemProgress.value;
+	if (progress <= 20) return "#912727";
+	if (progress <= 40) return "#916227";
+	if (progress <= 60) return "#918027";
+	if (progress <= 80) return "#809127";
+
+	return "#4b9127";
+});
+
+const durabilityRemaining = computed(() => {
+	const item = store.tooltip.item;
+	if (!item || typeof item.durability !== "number") {
+		return null;
+	}
+
+	const maxDuration = 3600 * (item.days || 1);
+	const remaining = maxDuration - Math.min(maxDuration, item.durability + store.activeTime);
+	if (remaining <= 0)
+		return "0s";
+
+	const days = Math.floor(remaining / 86400);
+	const hours = Math.floor((remaining % 86400) / 3600);
+	const minutes = Math.floor((remaining % 3600) / 60);
+	const seconds = Math.floor(remaining % 60);
+
+	const parts = [];
+	if (days > 0) parts.push(`${days}d`);
+	if (hours > 0) parts.push(`${hours}h`);
+	if (minutes > 0) parts.push(`${minutes}m`);
+	if (seconds > 0 || parts.length === 0) parts.push(`${seconds}s`);
+
+	return parts.join(" ");
+});
+
+const hasProgress = computed(() => {
+	const item = store.tooltip.item;
+	if (!item) return false;
+
+	const hasDurability = item.hasOwnProperty("durability") && typeof item.durability === "number";
+	const hasCharges = item.hasOwnProperty("charges") && typeof item.charges === "number";
+	if (!hasDurability && !hasCharges) return false;
+
+	return ((itemProgress.value !== null && itemProgress.value >= 0) || hasCharges);
+});
+
 onMounted(() => {
   if (tooltipRef.value) document.body.appendChild(tooltipRef.value);
 });
@@ -66,90 +147,65 @@ onUnmounted(() => {
             store.tooltip.item.desc || store.tooltip.item.Data.Description
           "
         ></p>
-        <div class="border-t border-white/10 my-3"></div>
+        <div class="flex items-center gap-2 my-3">
+          <div class="flex-1 border-t border-white/10" />
+          <div class="size-2 border border-white/10 rotate-45" />
+          <div class="flex-1 border-t border-white/10" />
+        </div>
         <template
           v-if="
             store.tooltip.item.required &&
-            Object.values(store.tooltip.item.required || {}).length > 0 &&
+            requiredItems.length > 0 &&
             store.tooltip.from &&
             'secondary' == store.tooltip.from
           "
         >
           <div class="grid gap-2">
             <template
-              v-for="[key, qty] in Object.entries(
-                store.tooltip.item.required || {},
-              )"
+              v-for="{key,amount,data} in requiredItems"
               :key="`crafting-${store.tooltip.item.key}-${key}`"
             >
               <div
-                v-if="theme.items[key]"
+                v-if="data"
                 :class="[
                   'relative overflow-hidden bg-white/5 ring-1 ring-white/[0.08] rounded-md py-1 px-2 text-xs text-white/50 leading-5 flex items-center gap-2 bg-gradient-to-l',
                   {
-                    'from-common/10':
-                      theme.items[key].Rarity &&
-                      'common' == theme.items[key].Rarity,
-                    'from-rare/10':
-                      theme.items[key].Rarity &&
-                      'rare' == theme.items[key].Rarity,
-                    'from-epic/10':
-                      theme.items[key].Rarity &&
-                      'epic' == theme.items[key].Rarity,
-                    'from-legendary/10':
-                      theme.items[key].Rarity &&
-                      'legendary' == theme.items[key].Rarity,
+                    'from-common/10': 'common' == data?.Rarity,
+                    'from-rare/10': 'rare' == data?.Rarity,
+                    'from-epic/10': 'epic' == data?.Rarity,
+                    'from-legendary/10': 'legendary' == data?.Rarity,
                   },
                 ]"
               >
                 <div
                   class="relative size-7 bg-center bg-contain bg-no-repeat"
                   :style="{
-                    backgroundImage: `url(${itemImage(theme.items[key].Index)})`,
+                    backgroundImage: `url(${itemImage(data.Index)})`,
                   }"
                 ></div>
                 <p
                   :class="[
                     'relative truncate',
                     {
-                      'text-common':
-                        theme.items[key].Rarity &&
-                        'common' == theme.items[key].Rarity,
-                      'text-rare':
-                        theme.items[key].Rarity &&
-                        'rare' == theme.items[key].Rarity,
-                      'text-epic':
-                        theme.items[key].Rarity &&
-                        'epic' == theme.items[key].Rarity,
-                      'text-legendary':
-                        theme.items[key].Rarity &&
-                        'legendary' == theme.items[key].Rarity,
+                      'text-common': 'common' == data?.Rarity,
+                      'text-rare': 'rare' == data?.Rarity,
+                      'text-epic':'epic' == data?.Rarity,
+                      'text-legendary':'legendary' == data?.Rarity,
                     },
                   ]"
                 >
-                  {{ formatNumber(qty) }}x
-                  {{ theme.items[key].Name }}
+                  {{ formatNumber(amount) }}x
+                  {{ data.Name }}
                 </p>
                 <Corner
-                  v-if="
-                    theme.items[key].Rarity &&
-                    rarityNames[theme.items[key].Rarity]
-                  "
+                  v-if="rarityNames[data.Rarity]"
                   :class="[
                     'absolute bottom-0 right-0 z-0 size-3',
                     {
-                      'text-common':
-                        theme.items[key].Rarity &&
-                        'common' == theme.items[key].Rarity,
-                      'text-rare':
-                        theme.items[key].Rarity &&
-                        'rare' == theme.items[key].Rarity,
-                      'text-epic':
-                        theme.items[key].Rarity &&
-                        'epic' == theme.items[key].Rarity,
-                      'text-legendary':
-                        theme.items[key].Rarity &&
-                        'legendary' == theme.items[key].Rarity,
+                      'text-common': 'common' == data.Rarity,
+                      'text-rare': 'rare' == data.Rarity,
+                      'text-epic': 'epic' == data.Rarity,
+                      'text-legendary': 'legendary' == data.Rarity,
                     },
                   ]"
                 />
@@ -189,7 +245,13 @@ onUnmounted(() => {
               }}
             </span>
           </div>
-          <div class="flex items-center justify-between gap-2">
+          <div
+            v-if="
+              store.tooltip.item.Data.Weight &&
+              store.tooltip.item.Data.Weight > 0
+            "
+            class="flex items-center justify-between gap-2"
+          >
             <span class="text-white/50">Peso:</span>
             <span>
               {{
@@ -200,6 +262,27 @@ onUnmounted(() => {
               }}
               Kg</span
             >
+          </div>
+          <div
+            v-if="hasProgress"
+            class="flex items-center justify-between gap-2"
+          >
+            <span class="text-white/50">Durabilidade:</span>
+            <span
+              v-if="durabilityRemaining"
+              class="font-bold"
+              :style="{ color: itemProgressColor }"
+            >
+              {{ durabilityRemaining }}
+            </span>
+
+            <span
+              v-else
+              class="font-bold"
+              :style="{ color: itemProgressColor }"
+            >
+              {{ Math.floor(itemProgress || 0) }}%
+            </span>
           </div>
           <div
             v-if="

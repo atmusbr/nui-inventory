@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import fetchNui from "@utils/fetchNui";
 import { theme } from "@stores/theme";
 
@@ -43,6 +43,15 @@ export const useInventory = defineStore("settings", () => {
   const draggingItem = ref(null);
   const from = ref({ side: null, slot: null });
   const target = ref({ side: null, slot: null });
+
+  let intervalId = null;
+  const activeTime = ref(0);
+  watch(display, active => {
+    clearInterval(intervalId);
+    if (!active) return;
+    activeTime.value = 0;
+    intervalId = setInterval(() => activeTime.value++, 1000);
+  });
 
   const spawnAdminTypes = computed(() => {
     if (!admin.value) return [];
@@ -451,6 +460,7 @@ export const useInventory = defineStore("settings", () => {
     draggingItem,
     from,
     target,
+    activeTime,
     spawnAdminTypes,
     primarySlots,
     secondarySlots,

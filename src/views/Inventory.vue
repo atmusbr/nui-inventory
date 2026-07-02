@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, watch, nextTick } from "vue";
+import { useVirtualList, useWindowSize } from "@vueuse/core";
 import { useInventory } from "@stores/inventory";
 import { theme } from "@stores/theme";
 import fetchNui from "@utils/fetchNui";
@@ -205,6 +206,18 @@ watch(
   },
 );
 
+const itemHeight = ref(140);
+const { width: winW } = useWindowSize();
+
+watch(
+  winW,
+  () => {
+    const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    itemHeight.value = 7.199375 * root;
+  },
+  { immediate: true }
+);
+
 const primaryGrid = computed(() =>
   Array.from({
     length:
@@ -215,6 +228,25 @@ const primaryGrid = computed(() =>
         : 0),
   }).map((e, i) => i + 5),
 );
+
+const chunkPrimary = computed(() => {
+  const out = [];
+  const arr = primaryGrid.value;
+  for (let i = 0; i < arr.length; i += 5) {
+    out.push(arr.slice(i, i + 5));
+  }
+
+  return out;
+});
+
+const {
+  list: primaryList,
+  containerProps: primaryContainerProps,
+  wrapperProps: primaryWrapperProps,
+} = useVirtualList(chunkPrimary, {
+  itemHeight: () => itemHeight.value
+});
+
 const secondaryGrid = computed(() =>
   Array.from({
     length:
@@ -222,6 +254,24 @@ const secondaryGrid = computed(() =>
       (store.secondarySlots % 5 !== 0 ? 5 - (store.secondarySlots % 5) : 0),
   }).map((e, i) => i),
 );
+
+const chunkSecondary = computed(() => {
+  const out = [];
+  const arr = secondaryGrid.value;
+  for (let i = 0; i < arr.length; i += 5) {
+    out.push(arr.slice(i, i + 5));
+  }
+
+  return out;
+});
+
+const {
+  list: secondaryList,
+  containerProps: secondaryContainerProps,
+  wrapperProps: secondaryWrapperProps,
+} = useVirtualList(chunkSecondary, {
+  itemHeight: () => itemHeight.value
+});
 </script>
 
 <template>
@@ -267,19 +317,32 @@ const secondaryGrid = computed(() =>
       <div
         ref="primary"
         :class="[
-          'grid grid-cols-5 auto-rows-min overflow-hidden overflow-y-scroll pr-4 gap-3 primary',
+          'flex-1 overflow-hidden overflow-y-scroll pr-4 primary',
           theme.grayscale ? 'scrollbar-custom-grayscale' : 'scrollbar-custom',
         ]"
+        v-bind="primaryContainerProps"
       >
-        <Slot
-          v-for="e in primaryGrid"
-          :slot="e.toString()"
-          from="primary"
-          :is-disabled="e >= store.primarySlots"
-          :is-locked="e === store.primarySlots"
-          @purchase="toggleBuy(true)"
-          :key="`primary-${e}`"
-        />
+        <div
+          class="space-y-3"
+          v-bind="primaryWrapperProps"
+        >
+          <div
+            v-for="list in primaryList"
+            :key="list.index"
+          >
+            <div class="grid grid-cols-5 gap-3 h-full">
+              <Slot
+                v-for="e in list.data"
+                :slot="e.toString()"
+                from="primary"
+                :is-disabled="e >= store.primarySlots"
+                :is-locked="e === store.primarySlots"
+                @purchase="toggleBuy(true)"
+                :key="`primary-${e}`"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="h-full flex flex-col items-stretch justify-center gap-3">
@@ -366,17 +429,30 @@ const secondaryGrid = computed(() =>
       <div
         ref="secondary"
         :class="[
-          'flex-1 grid grid-cols-5 auto-rows-min overflow-hidden overflow-y-scroll pr-4 gap-3',
+          'flex-1 overflow-hidden overflow-y-scroll pr-4 space-y-6',
           theme.grayscale ? 'scrollbar-custom-grayscale' : 'scrollbar-custom',
         ]"
+        v-bind="secondaryContainerProps"
       >
-        <Slot
-          v-for="e in secondaryGrid"
-          :slot="e.toString()"
-          from="secondary"
-          :is-disabled="e >= store.secondarySlots"
-          :key="`secondary-${e}`"
-        />
+        <div
+          class="space-y-3"
+          v-bind="secondaryWrapperProps"
+        >
+          <div
+            v-for="list in secondaryList"
+            :key="list.index"
+          >
+            <div class="grid grid-cols-5 gap-3 h-full">
+              <Slot
+                v-for="e in list.data"
+                :slot="e.toString()"
+                from="secondary"
+                :is-disabled="e >= store.secondarySlots"
+                :key="`secondary-${e}`"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from "vue";
+import { onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useInventory } from "@stores/inventory";
 import { useNuiEvent } from "@composables/useNuiEvent";
@@ -112,6 +112,14 @@ useNuiEvent("Buttons", (e) => {
 useNuiEvent("Close", () => {
   store.display = false;
 });
+
+watch(
+  () => store.display,
+  () => {
+    store.hideTooltip();
+    store.resetDragState();
+  },
+);
 
 onMounted(() => {
   registerTheme({

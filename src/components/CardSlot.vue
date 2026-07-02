@@ -40,23 +40,42 @@ const classes = computed(() => {
     return list;
   }
 
-  list.push("bg-white/5 ring-white/10");
+  // Cor base
+  if (props.hasItem && hasRarity.value)
+    switch (props.rarity) {
+      case "common":
+        list.push("bg-common/5", "ring-common/50");
+        break;
+      case "rare":
+        list.push("bg-rare/5", "ring-rare/50");
+        break;
+      case "epic":
+        list.push("bg-epic/5", "ring-epic/50");
+        break;
+      case "legendary":
+        list.push("bg-legendary/5", "ring-legendary/50");
+        break;
+    }
+  else list.push("bg-white/5", "ring-white/10");
+
+  // Hover
   if (props.hasItem) {
     if (hasRarity.value && canHover.value && !store.blocked)
       switch (props.rarity) {
         case "common":
-          list.push("hover:bg-common/10", "hover:ring-common/50");
+          list.push("hover:bg-common/15");
           break;
         case "rare":
-          list.push("hover:bg-rare/10", "hover:ring-rare/50");
+          list.push("hover:bg-rare/15");
           break;
         case "epic":
-          list.push("hover:bg-epic/10", "hover:ring-epic/50");
+          list.push("hover:bg-epic/15");
           break;
         case "legendary":
-          list.push("hover:bg-legendary/10", "hover:ring-legendary/50");
+          list.push("hover:bg-legendary/15");
+          break;
       }
-    if (!hasRarity.value && canHover.value && !store.blocked)
+    if (!hasRarity.value || !canHover.value || store.blocked)
       theme.value.grayscale
         ? list.push("hover:bg-white/10", "hover:ring-white/30")
         : list.push("hover:bg-main/10", "hover:ring-main/50");
@@ -98,11 +117,11 @@ const iconClass = computed(() => {
 <template>
   <div
     :class="[
-      'aspect-square rounded-md ring-1 flex flex-col items-stretch gap-1 overflow-hidden group transition',
+      'aspect-square rounded-md ring-1 flex flex-col overflow-hidden group transition',
       classes,
     ]"
   >
-    <div class="relative size-full">
+    <div class="relative flex-1">
       <div
         :class="[
           'absolute bottom-0 left-0 translate-y-1/2 w-full scale-x-150 scale-y-110 aspect-square bg-item',

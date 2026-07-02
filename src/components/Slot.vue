@@ -42,15 +42,21 @@ const itemData = computed(() => {
 });
 
 const durability = computed(() => {
-  if (!item.value) return null;
-  if (typeof item.value.charges === "number")
-    return Math.max(0, Math.min(100, item.value.charges));
-  if (typeof item.value.durability === "number") {
-    const total = 3600 * (item.value.days || 1);
-    const pct = ((total - item.value.durability) / total) * 100;
-    return Math.max(0, Math.min(100, pct));
-  }
-  return null;
+	if (!item.value) {
+		return null;
+	}
+
+	if (typeof item.value.charges === "number") {
+		return Math.max(0, Math.min(100, item.value.charges));
+	}
+
+	if (typeof item.value.durability === "number") {
+		const maxDuration = 3600 * (item.value.days || 1);
+		const percentage = ((maxDuration - Math.min(maxDuration, item.value.durability + store.activeTime)) / maxDuration) * 100;
+		return Math.max(0, Math.min(100, percentage));
+	}
+
+	return null;
 });
 
 const durabilityColor = computed(() => {
@@ -212,7 +218,7 @@ const onDropLeave = () => {
         <div
           v-if="slotIndex < 4"
           :class="[
-            'absolute top-0 right-0 flex items-center justify-center rounded-bl-md font-bold transition-all z-30 pointer-events-none',
+            'absolute bottom-0 right-0 size-5 flex items-center justify-center rounded-tl-md font-bold text-xs transition-all z-30 pointer-events-none',
             isSm ? 'size-4 text-2xs' : 'size-5 text-xs',
             theme.grayscale ? 'bg-white text-black' : 'bg-main text-mainText',
           ]"
@@ -289,7 +295,12 @@ const onDropLeave = () => {
         ></div>
         <div
           v-if="showDurability"
-          :class="['absolute left-0 bottom-0 px-2 pb-1 z-10 w-full']"
+          :class="[
+            'absolute left-0 bottom-0 px-2 pb-1 z-10 w-full',
+            from === 'primary' && slotIndex < 4 && !isClone
+              ? 'w-[calc(100%-1rem)]'
+              : 'w-full'
+          ]"
         >
           <div class="w-full h-1 bg-black/50 rounded-full overflow-hidden">
             <div
