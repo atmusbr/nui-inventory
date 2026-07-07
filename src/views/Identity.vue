@@ -13,7 +13,7 @@ import Chip from "@icons/Chip.vue";
 const store = useInventory();
 const flipped = ref(false);
 
-const watermark = "./images/watermark.png";
+const watermark = "./images/watermark.webp";
 
 const formatDateOnly = (value) => formatDate(value).split(" ")[0];
 
