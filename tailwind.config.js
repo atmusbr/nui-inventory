@@ -26,24 +26,24 @@ export default {
         ],
       },
       colors: {
-        main: "rgb(var(--main) / <alpha-value>)",
-        mainText: "rgb(var(--mainText) / <alpha-value>)",
-        mainHover: "rgb(var(--mainHover) / <alpha-value>)",
-        from: "rgb(var(--from) / <alpha-value>)",
-        to: "rgb(var(--to) / <alpha-value>)",
-        identity: "rgb(var(--identity) / <alpha-value>)",
-        common: "rgb(var(--common) / <alpha-value>)",
-        rare: "rgb(var(--rare) / <alpha-value>)",
-        epic: "rgb(var(--epic) / <alpha-value>)",
-        legendary: "rgb(var(--legendary) / <alpha-value>)",
+        main: "rgb(var(--main))",
+        mainText: "rgb(var(--mainText))",
+        mainHover: "rgb(var(--mainHover))",
+        from: "rgb(var(--from))",
+        to: "rgb(var(--to))",
+        identity: "rgb(var(--identity))",
+        common: "rgb(var(--common))",
+        rare: "rgb(var(--rare))",
+        epic: "rgb(var(--epic))",
+        legendary: "rgb(var(--legendary))",
         "notifyitem-add-letter":
-          "rgb(var(--notifyitem-add-letter) / <alpha-value>)",
+          "rgb(var(--notifyitem-add-letter))",
         "notifyitem-add-background":
-          "rgb(var(--notifyitem-add-background) / <alpha-value>)",
+          "rgb(var(--notifyitem-add-background))",
         "notifyitem-remove-letter":
-          "rgb(var(--notifyitem-remove-letter) / <alpha-value>)",
+          "rgb(var(--notifyitem-remove-letter))",
         "notifyitem-remove-background":
-          "rgb(var(--notifyitem-remove-background) / <alpha-value>)",
+          "rgb(var(--notifyitem-remove-background))",
       },
       backgroundImage: {
         default:
