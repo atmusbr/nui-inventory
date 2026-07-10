@@ -183,9 +183,10 @@ onMounted(() => {
         :key="store.identity.passport"
       />
     </Transition>
-    <Transition name="notepad" appear>
+    <Transition name="fade-right" appear>
       <Notepad
         v-if="store.display && route.name === 'Notepad'"
+        :key="store.notepad.id"
       />
     </Transition>
     <Hotbar />
