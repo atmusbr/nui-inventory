@@ -24,6 +24,7 @@ export default {
           '"Segoe UI Symbol"',
           '"Noto Color Emoji"',
         ],
+        handwriting: ['"Gloria Hallelujah"', "cursive"],
       },
       colors: {
         main: "rgb(var(--main))",

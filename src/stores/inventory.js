@@ -12,6 +12,7 @@ export const useInventory = defineStore("settings", () => {
   const hotbar = ref(false);
   const admin = ref(null);
   const player = ref({ passport: 0, name: "" });
+  const notepad = ref({ id: null, text: "" });
   const identity = ref({
     serverName: "",
     avatar: "",
@@ -443,6 +444,7 @@ export const useInventory = defineStore("settings", () => {
     admin,
     player,
     identity,
+    notepad,
     blocked,
     type,
     resource,

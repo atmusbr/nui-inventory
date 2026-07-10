@@ -8,10 +8,12 @@ import { notify } from "@stores/notifications";
 import { notifyItem } from "@stores/notifyItems";
 
 import Base from "@components/Base.vue";
-import Buttons from "@components/Buttons.vue";
 import Hotbar from "@components/Hotbar.vue";
-import Identity from "@views/Identity.vue";
 import NotifyItems from "@components/NotifyItems.vue";
+
+import Buttons from "@views/Buttons.vue";
+import Identity from "@views/Identity.vue";
+import Notepad from "@views/Notepad.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -89,6 +91,14 @@ useNuiEvent("Identity", (e) => {
   store.display = true;
 });
 
+useNuiEvent("Notepad", (e) => {
+  const { Id, Text } = e
+  store.notepad.id = Id;
+  store.notepad.text = Text;
+  router.push({ name: "Notepad" });
+  store.display = true;
+});
+
 useNuiEvent("NotifyItem", (e) => {
   const { Index, Amount } = e;
   notifyItem({ index: Index, amount: Amount });
@@ -160,7 +170,7 @@ onMounted(() => {
     <Transition name="fade">
       <Base
         v-if="
-          store.display && route.name !== 'Buttons' && route.name !== 'Identity'
+          store.display && route.name !== 'Buttons' && route.name !== 'Identity' && route.name !== 'Notepad'
         "
       />
     </Transition>
@@ -171,6 +181,11 @@ onMounted(() => {
       <Identity
         v-if="store.display && route.name === 'Identity'"
         :key="store.identity.passport"
+      />
+    </Transition>
+    <Transition name="notepad" appear>
+      <Notepad
+        v-if="store.display && route.name === 'Notepad'"
       />
     </Transition>
     <Hotbar />

@@ -439,6 +439,9 @@ export async function mockFetch(method, data = {}, resource) {
         0,
       );
       return true;
+    case "Notepad":
+      console.log(`[mock] Notepad:`, data)
+      return true
 
     default:
       // Use / Send / Destroy / Update / Store / Take / Crafting / SpawnItem /
@@ -532,6 +535,8 @@ export function startMock() {
         Nationality: "Brasileiro",
         Expedition: 1735689600,
       }),
+    notepad: () =>
+      send("Notepad", { Id: "notepad-1", Text: "Teste ai zé" }),
     buttons: () =>
       send("Buttons", [
         { Letter: "E", Text: "Abrir" },
@@ -543,7 +548,7 @@ export function startMock() {
   };
 
   console.info(
-    "%c[mock] modo browser ativo — window.mock.open()/.chest()/.shop()/.blueprint()/.admin()/.identity()/.notify()",
+    "%c[mock] modo browser ativo — window.mock.open()/.chest()/.shop()/.blueprint()/.admin()/.identity()/.notepad()/.notify()",
     "color:#5865f2;font-weight:bold",
   );
 
