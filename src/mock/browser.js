@@ -21,9 +21,9 @@ import { useInventory } from "@stores/inventory";
 
 // Tema/fundo ao vivo da Atmus (como no inventory-hype). Cai no tema
 // sintético abaixo se o fetch falhar (offline, etc).
-const THEME_URL = "https://atmusbr.github.io/theme.json";
-const BG_URL = "https://atmusbr.github.io/background-blur.jpg";
-const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
+const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
+const BG_URL = "https://cdn.atmus.dev.br/background-blur.jpg";
+const FAVICON_URL = "https://cdn.atmus.dev.br/favicon.png";
 
 // Tema sintético de fallback (cores + config + catálogo). Espelha o shape
 // devolvido pelo resource `vrp` em produção (lido por `registerTheme`).
