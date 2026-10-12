@@ -8,9 +8,8 @@
  * dinamicamente dentro de `if (import.meta.env.DEV && isBrowser())`.
  *
  * O mock lê a própria store (`type`/`mode`) para responder o `Mount` conforme o
- * contexto (loja com preços, baú, inspeção...) e reage a `Blueprint`/
- * `BackInventory` reabrindo a tela certa — assim os botões internos (Menu,
- * Aprendizado) funcionam no navegador.
+ * contexto (loja com preços, baú, inspeção...) e reage a `BackInventory`
+ * reabrindo a tela certa.
  *
  * As imagens dos itens vêm do resource `vrp` (`nui://vrp/...`), que não existe
  * no browser — então os ícones aparecem vazios; o resto (slots, peso, raridade,
@@ -43,7 +42,7 @@ const FALLBACK_THEME = {
   },
   inventory: {
     missions: true,
-    blueprint: true,
+    skinweapon: true,
     slots: {
       max: 100,
       default: 30,
@@ -264,40 +263,7 @@ function shopFill(theme, count) {
   return result;
 }
 
-/** Map de receitas: cada slot é um item resultante com ingredientes `required`. */
-function blueprintFill(theme, count) {
-  const ids = itemIds(theme);
-  const result = {};
-  pickIds(ids, count).forEach((id, i) => {
-    const ingredients = pickIds(ids, randInt(1, 3)).filter((x) => x !== id);
-    const required = {};
-    ingredients.forEach((ing) => (required[ing] = randInt(1, 5)));
-    result[i.toString()] = slot(id, randInt(1, 10), {
-      required,
-      desc: `Fabrica ${theme.items[id].Name}.`,
-    });
-  });
-  return result;
-}
-
 const MISSIONS_LEVELS = [0, 1000, 3000, 6000, 10000, 15000];
-
-/** Payload de Open para Blueprint (carrega Primary/Secondary no próprio evento). */
-export function buildBlueprintOpen() {
-  const theme = currentTheme();
-  return {
-    Primary: {
-      Data: randomFill(itemIds(theme), randInt(8, 14), 30),
-      MaxWeight: 60,
-      Slots: 30,
-    },
-    Secondary: {
-      Data: blueprintFill(theme, randInt(6, 10)),
-      MaxWeight: 0,
-      Slots: 25,
-    },
-  };
-}
 
 /**
  * Resposta simulada para uma chamada `fetchNui`.
@@ -404,26 +370,6 @@ export async function mockFetch(method, data = {}, resource) {
       };
     }
 
-    // Botão "Aprendizado" (Menu) — em produção o server responde com Open.
-    case "Blueprint":
-      setTimeout(
-        () =>
-          send("Open", {
-            Type: "Blueprint",
-            Resource: "inventory",
-            Right: "Receitas",
-            Force: store.force,
-            Player: {
-              Passport: store.player.passport,
-              Name: store.player.name,
-            },
-            ...buildBlueprintOpen(),
-          }),
-        0,
-      );
-      return true;
-
-    // Botão "Mochila" (Menu) saindo do Blueprint — server responde com Open.
     case "BackInventory":
       setTimeout(
         () =>
@@ -440,11 +386,11 @@ export async function mockFetch(method, data = {}, resource) {
       );
       return true;
     case "Notepad":
-      console.log(`[mock] Notepad:`, data)
-      return true
+      console.log(`[mock] Notepad:`, data);
+      return true;
 
     default:
-      // Use / Send / Destroy / Update / Store / Take / Crafting / SpawnItem /
+      // Use / Send / Destroy / Update / Store / Take / SpawnItem /
       // PurchaseSlot / RescueMission / Close...
       return true;
   }
@@ -503,14 +449,6 @@ export function startMock() {
     inspect: () => open({ Type: "Inspect", Right: "John Doe" }),
     shop: (mode = "Buy") =>
       open({ Type: "Shops", Mode: mode, Right: "Loja 24h" }),
-    blueprint: () =>
-      send("Open", {
-        Type: "Blueprint",
-        Resource: "inventory",
-        Right: "Receitas",
-        Player: player,
-        ...buildBlueprintOpen(),
-      }),
     admin: () =>
       open({ Admin: { Spawn: ["all", "area", "player"], Level: 10 } }),
     close: () => send("Close"),
@@ -535,8 +473,7 @@ export function startMock() {
         Nationality: "Brasileiro",
         Expedition: 1735689600,
       }),
-    notepad: () =>
-      send("Notepad", { Id: "notepad-1", Text: "Teste ai zé" }),
+    notepad: () => send("Notepad", { Id: "notepad-1", Text: "Teste ai zé" }),
     buttons: () =>
       send("Buttons", [
         { Letter: "E", Text: "Abrir" },
@@ -548,7 +485,7 @@ export function startMock() {
   };
 
   console.info(
-    "%c[mock] modo browser ativo — window.mock.open()/.chest()/.shop()/.blueprint()/.admin()/.identity()/.notepad()/.notify()",
+    "%c[mock] modo browser ativo — window.mock.open()/.chest()/.shop()/.admin()/.identity()/.notepad()/.notify()",
     "color:#5865f2;font-weight:bold",
   );
 

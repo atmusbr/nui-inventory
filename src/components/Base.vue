@@ -52,51 +52,36 @@ onUnmounted(() => {
 <template>
   <div class="absolute top-0 left-0 flex items-center justify-center size-full">
     <Transition name="fade">
-      <div
-        v-if="store.display"
-        class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none"
-      >
+      <div v-if="store.display" class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none">
         <div class="opacity-50">
-          <div
-            :class="[
-              'absolute top-0 left-0 -translate-y-1/2 -translate-x-1/2 size-[81rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
-          <div
-            :class="[
-              'absolute bottom-0 right-0 translate-y-1/2 translate-x-1/2 size-[81rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
+          <div :class="[
+            'absolute top-0 left-0 -translate-y-1/2 -translate-x-1/2 size-[81rem] opacity-40',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]"></div>
+          <div :class="[
+            'absolute bottom-0 right-0 translate-y-1/2 translate-x-1/2 size-[81rem] opacity-40',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]"></div>
         </div>
       </div>
     </Transition>
-    <Menu v-if="theme.inventory.missions || theme.inventory.blueprint" />
+    <Menu v-if="theme.inventory.missions || theme.inventory.skinweapon" />
     <router-view v-slot="{ Component }">
       <Transition name="fade">
-        <component
-          :is="Component"
-          :key="route.fullPath"
-          class="absolute z-20 top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2"
-        />
+        <component :is="Component" :key="route.fullPath"
+          class="absolute z-20 top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2" />
       </Transition>
     </router-view>
-    <Slot
-      v-if="store.draggingItem && store.draggingItem.isDragging"
-      :slot="store.draggingItem.slot"
-      :from="store.draggingItem.from"
-      class="absolute -translate-x-1/2 -translate-y-1/2 z-[9999] pointer-events-none"
+    <Slot v-if="store.draggingItem && store.draggingItem.isDragging" :slot="store.draggingItem.slot"
+      :from="store.draggingItem.from" class="absolute -translate-x-1/2 -translate-y-1/2 z-[9999] pointer-events-none"
       :style="{
         left: store.draggingItem.position.x + 'px',
         top: store.draggingItem.position.y + 'px',
-      }"
-      is-clone
-    />
+      }" is-clone />
     <Tooltip />
     <Toasts />
   </div>

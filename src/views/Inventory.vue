@@ -18,7 +18,6 @@ import Container from "@components/Container.vue";
 import ActionButton from "@components/ActionButton.vue";
 import Scribble from "@icons/Scribble.vue";
 import Box from "@icons/Box.vue";
-import Document from "@icons/Document.vue";
 import Shop from "@icons/Shop.vue";
 import User from "@icons/User.vue";
 import Gem from "@icons/Gem.vue";
@@ -34,8 +33,6 @@ const secondaryIcon = computed(() => {
     case "Chest":
     default:
       return Box;
-    case "Blueprint":
-      return Document;
     case "Shops":
       return Shop;
     case "Inspect":

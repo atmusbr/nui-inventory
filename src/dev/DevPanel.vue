@@ -3,7 +3,7 @@ import { reactive, computed, watch, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useInventory } from "@stores/inventory";
 import { theme } from "@stores/theme";
-import { send, buildBlueprintOpen } from "@mock/browser";
+import { send } from "@mock/browser";
 
 // CSS injetado em runtime (só roda no dev) para não entrar no style.css de produção.
 const STYLE = `
@@ -57,7 +57,7 @@ const state = reactive({
   notifyAmount: 5,
 });
 
-const TYPES = ["Inventory", "Chest", "Inspect", "Shops", "Blueprint"];
+const TYPES = ["Inventory", "Chest", "Inspect", "Shops"];
 
 const itemIds = computed(() => Object.keys(theme.value.items || {}));
 
@@ -72,8 +72,6 @@ function openInventory() {
   };
   if (state.type === "Shops") payload.Mode = state.mode;
   if (state.admin) payload.Admin = ADMIN;
-  // Blueprint carrega os dados no próprio evento (não passa por Mount).
-  if (state.type === "Blueprint") Object.assign(payload, buildBlueprintOpen());
   send("Open", payload);
 }
 

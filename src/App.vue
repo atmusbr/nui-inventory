@@ -24,8 +24,6 @@ useNuiEvent("Open", (e) => {
   store.mode = "";
   store.force = false;
   const {
-    Primary,
-    Secondary,
     Type,
     Resource,
     Force,
@@ -37,9 +35,9 @@ useNuiEvent("Open", (e) => {
   } = e;
   store.admin =
     typeof Admin === "object" &&
-    Admin.Spawn.filter((t) => ["area", "player", "all"].includes(t)).some((t) =>
-      Admin.Spawn.includes(t),
-    )
+      Admin.Spawn.filter((t) => ["area", "player", "all"].includes(t)).some((t) =>
+        Admin.Spawn.includes(t),
+      )
       ? Admin
       : null;
   store.player.passport = Player.Passport || 0;
@@ -54,19 +52,7 @@ useNuiEvent("Open", (e) => {
   }
   store.resetPrimary();
   store.resetSecondary();
-  if (Type !== "Blueprint") store.requestInventory();
-  else {
-    Object.assign(store.primary.items, Primary.Data);
-    Object.assign(store.secondary.items, Secondary.Data);
-    store.primary.weight = Primary.MaxWeight;
-    store.secondary.weight = Secondary.MaxWeight || 0;
-    store.primary.slots =
-      Primary.Slots && typeof Primary.Slots === "number" ? Primary.Slots : 30;
-    store.secondary.slots =
-      Secondary.Slots && typeof Secondary.Slots === "number"
-        ? Secondary.Slots
-        : 25;
-  }
+  store.requestInventory();
   router.push({ name: "Inventory" });
   store.display = true;
 });
@@ -146,7 +132,7 @@ onMounted(() => {
       variable: "inventory",
       default: {
         missions: true,
-        blueprint: true,
+        skinweapon: true,
         slots: { max: 100, default: 30, bank: [], gemstone: [] },
       },
     },
@@ -168,26 +154,18 @@ onMounted(() => {
 <template>
   <div class="size-full flex items-center justify-center">
     <Transition name="fade">
-      <Base
-        v-if="
-          store.display && route.name !== 'Buttons' && route.name !== 'Identity' && route.name !== 'Notepad'
-        "
-      />
+      <Base v-if="
+        store.display && route.name !== 'Buttons' && route.name !== 'Identity' && route.name !== 'Notepad'
+      " />
     </Transition>
     <Transition name="fade-left" appear>
       <Buttons v-if="store.display && route.name === 'Buttons'" />
     </Transition>
     <Transition name="fade" mode="out-in" appear>
-      <Identity
-        v-if="store.display && route.name === 'Identity'"
-        :key="store.identity.passport"
-      />
+      <Identity v-if="store.display && route.name === 'Identity'" :key="store.identity.passport" />
     </Transition>
     <Transition name="fade-right" appear>
-      <Notepad
-        v-if="store.display && route.name === 'Notepad'"
-        :key="store.notepad.id"
-      />
+      <Notepad v-if="store.display && route.name === 'Notepad'" :key="store.notepad.id" />
     </Transition>
     <Hotbar />
     <NotifyItems />

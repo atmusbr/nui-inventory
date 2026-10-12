@@ -333,7 +333,6 @@ export const useInventory = defineStore("settings", () => {
       return;
     if (
       type.value !== "Inventory" &&
-      type.value !== "Blueprint" &&
       type.value !== "Inspect" &&
       type.value !== "Chest" &&
       (type.value !== "Shops" || mode.value !== "Buy")
@@ -353,7 +352,7 @@ export const useInventory = defineStore("settings", () => {
     if (type.value === "Inventory") {
       payload.Id = itemFrom.value.id;
       payload.Route = itemFrom.value.route;
-    } else if (type.value === "Shops" || type.value === "Blueprint") {
+    } else if (type.value === "Shops") {
       payload.Shop = shop.value;
       payload.Item = itemFrom.value.key;
     } else {
@@ -381,7 +380,7 @@ export const useInventory = defineStore("settings", () => {
     if (target.value.slot) {
       payload.Target = target.value.slot;
       blocked.value = true;
-      fetchNui(type.value === "Blueprint" ? "Crafting" : "Take", payload)
+      fetchNui("Take", payload)
         .then((ok) => {
           if (
             ok &&
@@ -559,9 +558,6 @@ export const useInventory = defineStore("settings", () => {
     },
     backInventory: () => {
       fetchNui("BackInventory", undefined, "inventory");
-    },
-    blueprint: () => {
-      fetchNui("Blueprint");
     },
     onDropSlot: (fromSide, fromSlot, toSide, toSlot, shiftKey) => {
       if (fromSlot === toSlot && fromSide === toSide) return;

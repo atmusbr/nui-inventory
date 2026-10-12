@@ -8,7 +8,6 @@ export const theme = ref({
   grayscale: false,
   inventory: {
     missions: true,
-    blueprint: true,
     slots: { max: 0, default: 0, bank: [], gemstone: [] },
   },
   currency: "$",
