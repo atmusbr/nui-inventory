@@ -47,7 +47,7 @@ export const useInventory = defineStore("settings", () => {
 
   let intervalId = null;
   const activeTime = ref(0);
-  watch(display, active => {
+  watch(display, (active) => {
     clearInterval(intervalId);
     if (!active) return;
     activeTime.value = 0;
@@ -574,8 +574,8 @@ export const useInventory = defineStore("settings", () => {
       handlers[`${from.value.side}-${target.value.side}`]?.();
       resetDragState();
     },
-    close: () => {
-      fetchNui("Close", undefined, "inventory");
+    close: (action) => {
+      fetchNui(action || "Close", undefined, "inventory");
       display.value = false;
       hideTooltip();
       resetDragState();
