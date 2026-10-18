@@ -3,7 +3,7 @@ import { useRoute, useRouter } from "vue-router";
 import { useInventory } from "@stores/inventory";
 import { theme } from "@stores/theme";
 import MenuItem from "@components/MenuItem.vue";
-import Scribble from "@icons/Scribble.vue";
+import Bag from "@icons/Bag.vue";
 import Sparkles from "@icons/Sparkles.vue";
 import Kills from "@icons/Kills.vue";
 
@@ -31,7 +31,7 @@ const onClick = (which) => {
     store.type == 'Inventory' ||
     (store.type == 'Chest' && store.force)
   " class="absolute top-14 left-1/2 -translate-x-1/2 flex items-center justify-center gap-4 z-20">
-    <MenuItem :active="route.name === 'Inventory' && store.type === 'Inventory'" :is-first="true" :icon="Scribble"
+    <MenuItem :active="route.name === 'Inventory' && store.type === 'Inventory'" :is-first="true" :icon="Bag"
       title="Mochila" description="Seus itens e recursos" @click="onClick('inventory')" />
     <template v-if="
       store.type === 'Inventory' && (theme.inventory.missions || theme.inventory.skinweapon)

@@ -16,7 +16,7 @@ import Input from "@components/Input.vue";
 import Select from "@components/Select.vue";
 import Container from "@components/Container.vue";
 import ActionButton from "@components/ActionButton.vue";
-import Scribble from "@icons/Scribble.vue";
+import Bag from "@icons/Bag.vue";
 import Box from "@icons/Box.vue";
 import Shop from "@icons/Shop.vue";
 import User from "@icons/User.vue";
@@ -290,7 +290,7 @@ const {
         <div
           class="rounded-md bg-white/[0.02] ring-1 ring-white/[0.08] size-12 flex items-center justify-center"
         >
-          <Scribble class="size-6" />
+          <Bag class="size-6" />
         </div>
         <div class="flex-1 overflow-hidden">
           <div class="w-full flex items-center gap-2">
@@ -456,7 +456,7 @@ const {
     <!-- Diálogo: compra de slots -->
     <Dialog
       :show="buyOpen"
-      :icon="Scribble"
+      :icon="Bag"
       title="Adquirir slot"
       confirm-text="Confirmar"
       :loading="buying"

@@ -6,7 +6,7 @@ import itemImage from "@utils/itemImage";
 import { formatNumber, formatWeight } from "@utils/formatNumber";
 import CardSlot from "@components/CardSlot.vue";
 import Lock from "@icons/Lock.vue";
-import Scribble from "@icons/Scribble.vue";
+import Bag from "@icons/Bag.vue";
 
 const store = useInventory();
 const hovering = ref(false);
@@ -225,7 +225,7 @@ const onDropLeave = () => {
         >
           {{ slotIndex + 1 }}
         </div>
-        <Scribble
+        <Bag
           v-else-if="!(item && itemData) && 4 == slotIndex"
           :class="[
             'absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 text-2xl text-white/20',
